@@ -4,19 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The AI Harness, Explained | Improv Theatre with a Stage Manager | AltNexus AI Core</title>
-<meta name="description" content="Most executives cannot say what an AI harness does. This page fixes that in four minutes: an analogy that holds, a live simulation, a reference card and a video.">
+<meta name="description" content="Most executives cannot say what an AI harness does. An analogy that holds, a live simulation of four failures, and a five-question check for your own agent.">
 <meta property="og:title" content="The AI Harness, Explained: Improv Theatre with a Stage Manager">
-<meta property="og:description" content="Same AI agents, same scene, run twice: once without a harness, once with one. A live simulation, in your browser, six minutes.">
+<meta property="og:description" content="Same AI agents, same scene, run twice: once without a harness, once with one. A live simulation, in your browser.">
 <meta property="og:image" content="https://harness.altnexus.com/og-image.png">
 <meta property="og:url" content="https://harness.altnexus.com">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://harness.altnexus.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#081C35">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
 :root{--navy:#081C35;--orange:#CC5500;--slate:#3C5364;--steel:#4682B4;--panel:#F5F5F5;--line:#D8DEE6;
 --green:#007A5E;--red:#9C2B26}
@@ -89,30 +88,70 @@ p.sub{color:var(--slate);max-width:66ch;margin-bottom:26px}
 .cta h2{font-family:'DM Serif Display',Georgia,serif;font-size:28px;margin-bottom:10px}
 .cta p{max-width:66ch;margin-bottom:14px}
 .cta .path-line{font-size:14px;color:var(--slate)}
-.cta a.mail{color:var(--orange);font-weight:700;text-decoration:none}
+.cta a.mail{color:#A64400;font-weight:700;text-decoration:none}
 .cta a.mail:hover{text-decoration:underline}
 
 footer{background:var(--navy);color:#9FB3C8;padding:28px 24px;font-size:12.5px;line-height:1.8}
 footer .brand{color:#fff;font-family:'DM Serif Display',Georgia,serif;font-size:16px}
 </style>
+<link rel="preload" href="fonts/dm-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Same font files as altnexus.com, served from here: no visitor request goes to a font host. */
+@font-face{font-family:'DM Sans';font-weight:400 700;font-display:swap;src:url(fonts/dm-sans-400-700-latin.woff2) format('woff2')}
+@font-face{font-family:'DM Serif Display';font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-400-latin.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:400 600;font-display:swap;src:url(fonts/jetbrains-mono-400-600-latin.woff2) format('woff2')}
+/* Site bar, 2026-12-30: the way back to altnexus.com, on both pages. */
+.sitebar{background:var(--navy);color:#fff;padding:0;display:block;position:sticky;top:0;z-index:50}
+.sitebar .in{max-width:1240px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.sitebar a{color:#fff;text-decoration:none}
+.sitebar .wm{font-family:'DM Serif Display',Georgia,serif;font-size:20px;letter-spacing:.03em;line-height:1.15;white-space:nowrap}
+.sitebar .wm i{display:inline-block;width:2px;height:.72em;background:currentColor;margin:0 .22em;opacity:.85}
+.sitebar .wm small{display:block;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#B9C6D6;margin-top:4px}
+.sitebar nav{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:500}
+.sitebar nav a{padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.sitebar nav a:hover{border-bottom-color:var(--orange)}
+.sitebar nav a.go{background:#fff;color:var(--navy);padding:11px 18px;font-weight:700;border:0}
+.sitebar nav a.go:hover{background:#E6ECF2}
+.sitebar a:focus-visible,.crumb a:focus-visible,a.btn:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.crumb{border-bottom:1px solid var(--line);background:#fff;font-size:14px;color:var(--slate)}
+.crumb ol{max-width:1240px;margin:0 auto;padding:10px 24px;list-style:none;display:flex;flex-wrap:wrap;gap:4px 8px}
+.crumb li+li::before{content:"/";margin-right:8px;color:#8797A8}
+.crumb a{color:var(--navy);text-decoration-color:var(--orange);text-underline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--navy);color:#fff;padding:12px 18px}
+.skip:focus{left:8px;top:8px;outline:3px solid var(--orange)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.s-short{display:none}
+@media(max-width:760px){.sitebar .in{padding:0 16px;min-height:60px;gap:10px}.sitebar .wm{font-size:17px}.sitebar .wm small{display:none}.sitebar nav{gap:12px;font-size:14px}.sitebar nav a.go{padding:10px 12px}.s-long{display:none}.s-short{display:inline}.crumb ol{padding:9px 16px}}
+</style>
 </head>
 <body>
 
-<header>
-  <div>
-    <div class="eyebrow">AltNexus AI Core</div>
-    <div class="serif" style="font-size:19px">The AI Harness, Explained</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sitebar">
+  <div class="in">
+    <a class="wm" href="https://altnexus.com/?utm_source=harness&amp;utm_medium=landing&amp;utm_campaign=awgr" aria-label="AltNexus home page">ALT<i></i>NEXUS<small>AI Strategy. Architected.&trade;</small></a>
+    <nav aria-label="AltNexus">
+      <a href="https://altnexus.com/?utm_source=harness&amp;utm_medium=landing&amp;utm_campaign=awgr"><span class="s-long">Back to altnexus.com</span><span class="s-short">Main site</span></a>
+      <a class="s-long" href="https://altnexus.com/instruments/?utm_source=harness&amp;utm_medium=landing&amp;utm_campaign=awgr">Free tools</a>
+      <a class="go" href="https://bookings.cloud.microsoft/bookwithme/user/b3c0a043af064f7ab1bc26ab5098c8a5@altnexus.com?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener"><span class="s-long">Book a Discovery Session</span><span class="s-short">Book a call</span></a>
+    </nav>
   </div>
-  <div class="tag">Fractional CDAO / CAIO &nbsp;|&nbsp; AI Strategy. Architected.</div>
 </header>
+<nav class="crumb" aria-label="You are here"><ol><li><a href="https://altnexus.com/?utm_source=harness&amp;utm_medium=landing&amp;utm_campaign=awgr">AltNexus</a></li><li><a href="https://altnexus.com/instruments/?utm_source=harness&amp;utm_medium=landing&amp;utm_campaign=awgr">Free tools</a></li><li aria-current="page">The AI harness, explained</li></ol></nav>
 
-<div class="wrap">
+<main class="wrap" id="main">
 
 <section class="hero">
   <div class="kicker">Agentic workforce governance</div>
   <h1>Your AI agents improvise every take. Who is running the <em>stage</em>?</h1>
-  <p class="lede">An AI harness is not the model and not the chatbot. It is the operating layer between an agent's intent and the real world: the stage manager who controls which props the performers may touch, which lines require the director's sign-off, and when to call "Cut" mid-scene. Same agents, same task, two very different endings.</p>
+  <p class="lede">A harness is the set of controls between an artificial intelligence (AI) agent and your real systems. Think of a stage manager, who controls which props the performers may touch, which lines need the director's sign-off, and when to call "Cut". The director is the person in your organization who approves, usually the head of the business unit. Same agents, same task, two very different endings.</p>
 
+  <div class="cta-row" style="margin-bottom:22px">
+    <a class="btn" href="AIHARNESS-IMPROV-STAGE-DEMO_v1_20260816.html">Run the live simulation</a>
+    <a class="btn ghost" href="#paths">See all three ways in</a>
+    <span class="note">Interactive, in your browser, nothing to install.</span>
+  </div>
+  <p class="note" style="margin:0 0 6px">All four scenes are modelled for teaching, as of 30 December 2026. None is a client event.</p>
   <div class="split" aria-label="Same scene, two outcomes">
     <div class="col off">
       <div class="label">Harness off</div>
@@ -120,6 +159,7 @@ footer .brand{color:#fff;font-family:'DM Serif Display',Georgia,serif;font-size:
         <li><b>SCENE 1</b>An agent grabs the payments tool and issues a $12,400 refund. No approval trail exists.</li>
         <li><b>SCENE 2</b>An agent invents a 40% discount and a delivery guarantee, and sends it to a live prospect.</li>
         <li><b>SCENE 3</b>A retry loop deletes 3,000+ records over 40 minutes. Nobody was watching.</li>
+        <li><b>SCENE 4</b>Eight months after launch, an agent renews 14 vendor contracts at 02:14, at rates nobody approved.</li>
       </ul>
     </div>
     <div class="col on">
@@ -127,26 +167,22 @@ footer .brand{color:#fff;font-family:'DM Serif Display',Georgia,serif;font-size:
       <ul>
         <li><b>SCENE 1</b>Refund blocked at the tool allowlist. Remedy routed to the director's approval queue.</li>
         <li><b>SCENE 2</b>External-commitment gate catches the promise. It arrives as a draft, not a contract.</li>
-        <li><b>SCENE 3</b>Loop detected at action 4. Kill switch halts the scene mid-take, state preserved, incident logged.</li>
+        <li><b>SCENE 3</b>Every delete refused. The kill switch halts the loop at action 4, incident logged.</li>
+        <li><b>SCENE 4</b>All 14 renewals wait for the director&rsquo;s signature, with the rate change attached.</li>
       </ul>
     </div>
   </div>
 
-  <div class="cta-row">
-    <a class="btn" href="AIHARNESS-IMPROV-STAGE-DEMO_v1_20260816.html">Run the live simulation</a>
-    <a class="btn ghost" href="#paths">Or pick your depth</a>
-    <span class="note">Interactive, in your browser, nothing to install. Simulation figures are modelled and illustrative.</span>
-  </div>
 </section>
 
 <section class="analogy">
   <h2 class="sec">Improv theatre with a stage manager</h2>
-  <p class="sub">Film actors follow a fixed script; AI agents do not. They improvise every scene, which is exactly why the governance layer matters more than the model. Ten roles in the theatre map one-to-one onto the ten controls of a harness. Four of them decide whether your deployment is governed or merely hopeful.</p>
+  <p class="sub">Film actors follow a fixed script; AI agents do not. They improvise every scene, which is why, in our judgment, the governance layer matters more than the model. Ten roles in the theatre map onto ten parts of a governed agent. In our judgment, check these four first.</p>
   <div class="cards">
     <div class="card">
       <div class="role">The human</div>
       <h3>The Director</h3>
-      <p>Decides what gets made and approves anything that leaves the building. Delegation and description live here, not inside the model.</p>
+      <p>Decides what gets made and approves anything that leaves the building. That decision lives here, not inside the model.</p>
     </div>
     <div class="card">
       <div class="role">Tools and APIs</div>
@@ -156,39 +192,38 @@ footer .brand{color:#fff;font-family:'DM Serif Display',Georgia,serif;font-size:
     <div class="card">
       <div class="role">Observability</div>
       <h3>The Cameras</h3>
-      <p>Every take is recorded to the dailies. Most explanations call this a tool; it is the single most important governance feature you have.</p>
+      <p>Every take is recorded to the dailies. Without it, nobody can show afterwards what the agent did or who approved it.</p>
     </div>
     <div class="card kill">
       <div class="role">The kill switch</div>
       <h3>"Cut!"</h3>
-      <p>A film studio cannot stop a bad performance in real time. A well-built harness can, mid-take, with state preserved. This is the control your board will ask about.</p>
+      <p>The stage manager can stop the scene partway, with state preserved, while there is still something to save. Ask who can call it, and how fast.</p>
     </div>
   </div>
 </section>
 
 <section class="paths" id="paths">
-  <div class="wrap" style="padding:0">
-    <h2 class="sec">Three ways in, by the time you have</h2>
-    <p class="sub">Pick your depth. All three cover the same ten controls.</p>
+  <div class="wrap">
+    <h2 class="sec">Three ways in</h2>
+    <p class="sub">Watch it happen, check your own agent, or read the full table.</p>
     <div class="pathgrid">
       <div class="path">
-        <div class="ptime">4 minutes | Watch</div>
-        <h3>The video overview</h3>
-        <div class="videobox"><span class="vb-inner"><span class="vb-title">The Improv Stage</span><span class="vb-rule"></span><span class="vb-sub">What an AI harness actually does: the analogy, the four failure scenes, the ten controls.</span><span class="vb-meta">Executive overview | 4 minutes</span></span></div>
-        <p>The analogy, the four failure scenes and the ten controls, narrated at executive tempo.</p>
-        <span class="mono" style="font-size:12px;color:var(--slate);letter-spacing:.08em">NOT YET PUBLISHED | SIMULATION IS LIVE NOW</span>
-      </div>
-      <div class="path">
-        <div class="ptime">6 minutes | Interact</div>
+        <div class="ptime">Four scenes | Interact</div>
         <h3>The live simulation</h3>
-        <p>Run four scenes with the harness off, then on. The policy JSON driving every allow, block, escalate and halt decision is visible and downloadable. This is live logic, not a video.</p>
+        <p>Run four scenes with the harness off, then on. The policy behind every allow, block, escalate and halt decision is visible and downloadable. This is live logic, not a video.</p>
         <a class="btn" href="AIHARNESS-IMPROV-STAGE-DEMO_v1_20260816.html">Open the Improv Stage</a>
       </div>
       <div class="path">
-        <div class="ptime">2 minutes | Keep</div>
-        <h3>The reference card</h3>
-        <p>The 10 Controls of an AI Harness on one card: the theatre mapping, the governance question each control answers, and the gap questions to ask your team this week.</p>
-        <span class="mono" style="font-size:12px;color:var(--slate);letter-spacing:.08em">NOT YET PUBLISHED</span>
+        <div class="ptime">Five questions | Check</div>
+        <h3>Your own agent</h3>
+        <p>Answer five questions about one agent you run. You see which control is missing and whether the agent belongs on a live system. Your answers stay in your browser.</p>
+        <a class="btn ghost" href="https://altnexus.com/instruments/harness/?utm_source=harness&amp;utm_medium=landing&amp;utm_campaign=awgr#check">Check your agent</a>
+      </div>
+      <div class="path">
+        <div class="ptime">Ten parts | Read</div>
+        <h3>The full table</h3>
+        <p>The ten parts of a governed agent, the question each one answers, and beside each a reference to ISO/IEC 42001 (International Organization for Standardization and International Electrotechnical Commission) and the AI Risk Management Framework of the United States National Institute of Standards and Technology (NIST).</p>
+        <a class="btn ghost" href="AIHARNESS-IMPROV-STAGE-DEMO_v1_20260816.html#controls">Read the table</a>
       </div>
     </div>
   </div>
@@ -196,22 +231,22 @@ footer .brand{color:#fff;font-family:'DM Serif Display',Georgia,serif;font-size:
 
 <section class="cta">
   <div class="inner">
-    <h2>Where does your deployment sit against the ten controls?</h2>
-    <p>Most organizations running AI agents today are performing Scene 1 with the harness off, and the decision was made by default, not design. Before your agents touch a payments API, a client inbox or a production database, the harness architecture question deserves a deliberate answer.</p>
-    <p class="path-line"><b>What happens next:</b> a 30-minute Agentic Workforce Governance Readiness conversation. You leave with a one-page gap assessment against the ten controls. Booking to first output: five business days.<br><br>
-    <a class="btn" href="https://altnexus.com/contact/?utm_source=harness&amp;utm_medium=site&amp;utm_campaign=awgr">Book the conversation</a><br><br>
-    Prefer email: <a class="mail" href="mailto:pvanabbema@altnexus.com?subject=Harness%20Readiness%20-%20Landing%20Page">pvanabbema@altnexus.com</a> &nbsp;|&nbsp; <a class="mail" href="https://altnexus.com/?utm_source=harness&amp;utm_medium=site&amp;utm_campaign=awgr">altnexus.com</a> &nbsp;|&nbsp; <a class="mail" href="https://www.linkedin.com/in/pvanabbema">linkedin.com/in/pvanabbema</a></p>
+    <h2>Which of these controls could you prove today?</h2>
+    <p>If nobody chose your controls, the choice was still made, by default. Before your agents touch a payments system, a client inbox or a production database, the harness architecture question deserves a deliberate answer.</p>
+    <p class="path-line"><b>What happens next:</b> a 30-minute Discovery Session with Patrick van Abbema. Bring one agent you run, or plan to run.</p>
+    <p class="acts"><a class="btn" href="https://bookings.cloud.microsoft/bookwithme/user/b3c0a043af064f7ab1bc26ab5098c8a5@altnexus.com?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a 30-minute Discovery Session</a> <a class="btn ghost" href="https://altnexus.com/instruments/harness/?utm_source=harness&amp;utm_medium=landing&amp;utm_campaign=awgr#check">Check your own agent first</a></p>
+    <p class="path-line">Prefer email: <a class="mail" href="mailto:pvanabbema@altnexus.com?subject=Harness%20-%20Landing%20Page">pvanabbema@altnexus.com</a> &nbsp;|&nbsp; <a class="mail" href="https://altnexus.com/?utm_source=harness&amp;utm_medium=landing&amp;utm_campaign=awgr">altnexus.com</a> &nbsp;|&nbsp; <a class="mail" href="https://www.linkedin.com/in/pvanabbema">linkedin.com/in/pvanabbema</a></p>
   </div>
 </section>
 
-</div>
+</main>
 
 <footer>
   <div class="wrap">
     <div class="brand">AltNexus AI Core</div>
     Patrick van Abbema, MBA, CMC, PMP, CBAP<br>
-    AI Strategy. Architected. (TM) | Considered Intelligence (TM) | Fractional CDAO / CAIO. Available for engagements: Government of Canada and private sector.<br>
-    (C) 2026 AltNexus Corp. All rights reserved.
+    AI Strategy. Architected.&trade; | Considered Intelligence&trade; | Fractional CDAO / CAIO. Available for engagements: Government of Canada and private sector.<br>
+    &copy; 2026 AltNexus Corporation. All rights reserved.
   </div>
 </footer>
 

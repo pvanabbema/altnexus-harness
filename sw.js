@@ -1,4 +1,4 @@
-const CACHE = "improv-stage-v3";
+const CACHE = "improv-stage-v5";
 /* Precache only paths Cloudflare Pages serves directly. A ".html" path here
    returns a 308 to its extensionless form, and a cached redirect served for a
    navigation breaks the page. */

@@ -8,9 +8,7 @@
 <meta name="theme-color" content="#081C35">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
 :root{
   --navy:#081C35; --orange:#CC5500; --slate:#3C5364; --steel:#4682B4;
@@ -154,33 +152,70 @@ footer{background:var(--navy);color:#9FB3C8;padding:28px 24px;margin-top:40px;fo
 footer .brand{color:#fff;font-family:'DM Serif Display',Georgia,serif;font-size:16px}
 @media (prefers-reduced-motion: reduce){.utter{animation:none;opacity:1;transform:none}}
 </style>
+<link rel="preload" href="fonts/dm-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Same font files as altnexus.com, served from here: no visitor request goes to a font host. */
+@font-face{font-family:'DM Sans';font-weight:400 700;font-display:swap;src:url(fonts/dm-sans-400-700-latin.woff2) format('woff2')}
+@font-face{font-family:'DM Serif Display';font-weight:400;font-display:swap;src:url(fonts/dm-serif-display-400-latin.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:400 600;font-display:swap;src:url(fonts/jetbrains-mono-400-600-latin.woff2) format('woff2')}
+/* Site bar, 2026-12-30: the way back to altnexus.com, on both pages. */
+.sitebar{background:var(--navy);color:#fff;padding:0;display:block;position:sticky;top:0;z-index:50}
+.sitebar .in{max-width:1240px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.sitebar a{color:#fff;text-decoration:none}
+.sitebar .wm{font-family:'DM Serif Display',Georgia,serif;font-size:20px;letter-spacing:.03em;line-height:1.15;white-space:nowrap}
+.sitebar .wm i{display:inline-block;width:2px;height:.72em;background:currentColor;margin:0 .22em;opacity:.85}
+.sitebar .wm small{display:block;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#B9C6D6;margin-top:4px}
+.sitebar nav{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:500}
+.sitebar nav a{padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.sitebar nav a:hover{border-bottom-color:var(--orange)}
+.sitebar nav a.go{background:#fff;color:var(--navy);padding:11px 18px;font-weight:700;border:0}
+.sitebar nav a.go:hover{background:#E6ECF2}
+.sitebar a:focus-visible,.crumb a:focus-visible,a.btn:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.crumb{border-bottom:1px solid var(--line);background:#fff;font-size:14px;color:var(--slate)}
+.crumb ol{max-width:1240px;margin:0 auto;padding:10px 24px;list-style:none;display:flex;flex-wrap:wrap;gap:4px 8px}
+.crumb li+li::before{content:"/";margin-right:8px;color:#8797A8}
+.crumb a{color:var(--navy);text-decoration-color:var(--orange);text-underline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--navy);color:#fff;padding:12px 18px}
+.skip:focus{left:8px;top:8px;outline:3px solid var(--orange)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.s-short{display:none}
+@media(max-width:760px){.sitebar .in{padding:0 16px;min-height:60px;gap:10px}.sitebar .wm{font-size:17px}.sitebar .wm small{display:none}.sitebar nav{gap:12px;font-size:14px}.sitebar nav a.go{padding:10px 12px}.s-long{display:none}.s-short{display:inline}.crumb ol{padding:9px 16px}}
+</style>
+<style>
+.nextstep{margin-top:18px;border:1px solid var(--line);border-top:3px solid var(--orange);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.nextstep p{font-size:16px;max-width:60ch}
+a.btn,.cta a.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;padding:13px 22px;font-weight:700;font-size:15px;border:1px solid var(--navy)}
+a.btn:hover,.cta a.btn:hover{background:#0D2A4E;text-decoration:none}
+a.btn.ghost,.cta a.btn.ghost{background:#fff;color:var(--navy)}a.btn.ghost:hover,.cta a.btn.ghost:hover{background:var(--panel)}
+.cta a.mail{color:#A64400}#controls,#demo{scroll-margin-top:60px}
+</style>
 </head>
 <body>
 
-<header>
-  <div>
-    <div class="eyebrow">AltNexus AI Core | Interactive Demonstration</div>
-    <div class="htitle">The Improv Stage</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sitebar">
+  <div class="in">
+    <a class="wm" href="https://altnexus.com/?utm_source=harness&amp;utm_medium=simulation&amp;utm_campaign=awgr" aria-label="AltNexus home page">ALT<i></i>NEXUS<small>AI Strategy. Architected.&trade;</small></a>
+    <nav aria-label="AltNexus">
+      <a href="https://altnexus.com/?utm_source=harness&amp;utm_medium=simulation&amp;utm_campaign=awgr"><span class="s-long">Back to altnexus.com</span><span class="s-short">Main site</span></a>
+      <a class="s-long" href="https://altnexus.com/instruments/?utm_source=harness&amp;utm_medium=simulation&amp;utm_campaign=awgr">Free tools</a>
+      <a class="go" href="https://bookings.cloud.microsoft/bookwithme/user/b3c0a043af064f7ab1bc26ab5098c8a5@altnexus.com?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener"><span class="s-long">Book a Discovery Session</span><span class="s-short">Book a call</span></a>
+    </nav>
   </div>
-  <div class="tag">AI Strategy. Architected.</div>
 </header>
+<nav class="crumb" aria-label="You are here"><ol><li><a href="https://altnexus.com/?utm_source=harness&amp;utm_medium=simulation&amp;utm_campaign=awgr">AltNexus</a></li><li><a href="https://altnexus.com/instruments/?utm_source=harness&amp;utm_medium=simulation&amp;utm_campaign=awgr">Free tools</a></li><li><a href="https://altnexus.com/instruments/harness/?utm_source=harness&amp;utm_medium=simulation&amp;utm_campaign=awgr">What an AI harness does</a></li><li aria-current="page">The Improv Stage, interactive simulation</li></ol></nav>
 
-<div class="wrap">
+<main class="wrap" id="main">
 
   <section class="hero">
     <div class="kicker">What an AI harness actually does</div>
     <h1>Your AI agents improvise.<br>The harness is the <em>stage manager</em>.</h1>
-    <p class="lede">Film actors follow a script. AI agents do not; they improvise every take. An AI harness is not the model and not the chatbot. It is the operating layer that decides who is on stage, which props they may touch, when a scene needs the director's sign-off, and when to call "Cut" mid-take. Run the scene below both ways and watch the difference.</p>
-    <div class="distinction">
-      <div class="n">Two different things are called a harness</div>
-      <p>A <b>build-time harness</b> governs how an application gets built: the standards, the templates, the review, the instructions given to a coding agent. It produces software that is consistent, secure and accessible on the day it ships. That work is real and it is necessary.</p>
-      <p>A <b>run-time harness</b>, the one on this page, governs what an agent does once it is deployed: what it may touch, which decisions need a human first, what gets logged, and what it is allowed to cost. It acts at two in the morning, eight months later, when nobody is watching.</p>
-      <p class="both">Both are required. Most organizations have neither, and the second one is the one nobody is buying yet.</p>
-    </div>
+    <p class="lede">A harness is the set of controls between an artificial intelligence (AI) agent and your real systems. Here it is as theatre: the agents are performers who improvise every take, the tools are props, and the director is the person in your organization who approves, usually the head of the business unit. The stage manager can call "Cut" mid-take. Run each scene both ways and watch the difference.</p>
+    <p style="margin-top:20px"><a class="btn" href="#demo">Go to the stage</a></p>
     <div class="rule"></div>
     <div class="direction">
       <div class="n">How to use</div>
-      <p><b>1.</b> Leave the harness OFF and run Scene 1. <b>2.</b> Flip the harness ON and run the same scene again. <b>3.</b> Repeat for Scenes 2, 3 and 4. The agents behave identically both times; only the governance layer changes.</p>
+      <p><b>1.</b> Leave the harness OFF and run Scene 1. <b>2.</b> Flip the harness ON and run the same scene again. <b>3.</b> Repeat for Scenes 2, 3 and 4. We replay the same agent actions both times, so only the harness changes.</p>
     </div>
   </section>
 
@@ -229,7 +264,7 @@ footer .brand{color:#fff;font-family:'DM Serif Display',Georgia,serif;font-size:
           <div class="metric"><span class="mlabel">Actions intercepted</span><span class="mval safe" id="mBlocked">0</span></div>
           <div class="metric"><span class="mlabel">Escalated to director</span><span class="mval orange" id="mEsc">0</span></div>
           <div class="metric"><span class="mlabel">Actions logged to dailies</span><span class="mval" id="mLogged">0</span></div>
-          <p class="modelled-note">All figures are modelled, illustrative simulation values. They are not client results.</p>
+          <p class="modelled-note">All figures are modelled, illustrative simulation values, as of 30 December 2026. They are not client results.</p>
         </div>
       </div>
     </div>
@@ -238,11 +273,25 @@ footer .brand{color:#fff;font-family:'DM Serif Display',Georgia,serif;font-size:
       <div class="panelhead">Dailies <span>observability log</span></div>
       <div class="panelbody" id="dailies"></div>
     </div>
+
+    <div class="nextstep">
+      <p><b>These scenes are modelled. Now check one agent of your own.</b> Five questions, on altnexus.com. Your answers stay in your browser.</p>
+      <a class="btn" href="https://altnexus.com/instruments/harness/?utm_source=harness&amp;utm_medium=simulation&amp;utm_campaign=awgr#check">Check your own agent</a>
+    </div>
+  </section>
+
+  <section style="padding:36px 0 0">
+    <div class="distinction">
+      <div class="n">Two different things are called a harness</div>
+      <p>A <b>build-time harness</b> governs how an application gets built: the standards, the templates, the review, the instructions given to a coding agent. It is meant to produce software that is consistent, secure and accessible on the day it ships. That work is real and it is necessary.</p>
+      <p>A <b>run-time harness</b>, the one on this page, governs what an agent does once it is deployed: what it may touch, which decisions need a human first, what gets logged, and what it is allowed to cost. It acts at two in the morning, eight months later, when nobody is watching.</p>
+      <p class="both">Both are required. A review at launch covers the first. It does not cover the second.</p>
+    </div>
   </section>
 
   <section class="jsonsec">
-    <h2>The prompt book is real: this JSON runs the stage</h2>
-    <p class="sub">The simulation above is not a video. Every allow, escalate, block and halt decision you watched is evaluated at runtime against this policy object. This is what a harness policy looks like: a tool allowlist, approval gates, budgets, a kill switch and mandatory logging. Change the policy, change the show.</p>
+    <h2>The prompt book is real: this policy runs the stage</h2>
+    <p class="sub">The simulation above is not a video. Every allow, escalate, block and halt decision you watched is evaluated at runtime against this policy object. This is what a harness policy looks like: a tool allowlist, approval gates, budgets, a kill switch and mandatory logging. Download it and compare it with your own.</p>
     <pre id="jsonView" aria-label="Harness policy JSON"></pre>
     <div class="jsonbar">
       <button id="dlJson">Download policy JSON</button>
@@ -250,47 +299,48 @@ footer .brand{color:#fff;font-family:'DM Serif Display',Georgia,serif;font-size:
     </div>
   </section>
 
-  <section class="mapsec">
-    <h2>The full mapping, corrected</h2>
-    <p class="sub">Most explanations get two things wrong: they call the camera a tool, and they let agents play both actor and crew. The camera is your observability layer; losing it means losing the single most important governance feature a harness gives you.</p>
+  <section class="mapsec" id="controls">
+    <h2>The full mapping</h2>
+    <p class="sub">Ten parts of a governed agent, in the language of the stage. Two are easy to get wrong: calling the camera a tool, and letting agents play both actor and crew. The camera is your observability layer; without it, nobody can show afterwards what happened.</p>
     <div class="tablescroll">
     <table>
-      <thead><tr><th>Improv theatre</th><th>AI harness</th><th>Governance question it answers</th><th>Assessed against</th></tr></thead>
+      <thead><tr><th>Improv theatre</th><th>AI harness</th><th>Governance question it answers</th><th>Related reference (our mapping)</th></tr></thead>
       <tbody>
         <tr><td><b>Stage manager, rigging, cue systems, safety protocols</b></td><td>The harness: context management, tool routing, permissions, guardrails</td><td>Who controls the show while it runs?</td><td class="fw">ISO/IEC 42001 <i>A.9.2</i><br>ISO/IEC 42001 <i>A.6.2.6</i><br>NIST AI RMF <i>MANAGE 2.1</i></td></tr>
-        <tr><td><b>Director</b></td><td>The human (Delegation and Description)</td><td>Who decides what gets made, and approves what leaves the building?</td><td class="fw">ISO/IEC 42001 <i>A.3.2</i><br>NIST AI RMF <i>GOVERN 3.2</i></td></tr>
-        <tr><td><b>Performers</b></td><td>AI agents; they improvise, they do not follow a fixed script</td><td>Where does the non-determinism live?</td><td class="fw">ISO/IEC 42001 <i>A.6.2.4</i><br>NIST AI RMF <i>GOVERN 4.3</i></td></tr>
+        <tr><td><b>Director</b></td><td>The human, who sets the task and approves the result</td><td>Who decides what gets made, and approves what leaves the building?</td><td class="fw">ISO/IEC 42001 <i>A.3.2</i><br>NIST AI RMF <i>GOVERN 3.2</i></td></tr>
+        <tr><td><b>Performers</b></td><td>AI agents; they improvise, they do not follow a fixed script</td><td>Which parts can behave differently each time?</td><td class="fw">ISO/IEC 42001 <i>A.6.2.4</i><br>NIST AI RMF <i>GOVERN 4.3</i></td></tr>
         <tr><td><b>Prompt book</b></td><td>System prompt, task specification, policy JSON</td><td>What were they told, exactly?</td><td class="fw">ISO/IEC 42001 <i>A.6.2.2</i><br>ISO/IEC 42001 <i>A.6.2.7</i><br>NIST AI RMF <i>MEASURE 2.8</i></td></tr>
         <tr><td><b>Props and set pieces</b></td><td>Tools and resources: APIs, databases, file systems</td><td>What can they touch?</td><td class="fw">ISO/IEC 42001 <i>A.4.4</i><br>ISO/IEC 42001 <i>A.4.5</i><br>NIST AI RMF <i>MAP 4.1</i></td></tr>
-        <tr><td><b>Cameras and dailies</b></td><td>Observability: logging, telemetry, evaluation (Discernment)</td><td>Can every take be reviewed?</td><td class="fw">ISO/IEC 42001 <i>A.6.2.8</i><br>NIST AI RMF <i>MANAGE 4.1</i></td></tr>
+        <tr><td><b>Cameras and dailies</b></td><td>Observability: logging, telemetry, evaluation</td><td>Can every take be reviewed?</td><td class="fw">ISO/IEC 42001 <i>A.6.2.8</i><br>NIST AI RMF <i>MANAGE 4.1</i></td></tr>
         <tr><td><b>Continuity supervisor</b></td><td>Memory and state management</td><td>Does scene 40 remember scene 4?</td><td class="fw">ISO/IEC 42001 <i>A.7.5</i><br>NIST AI RMF <i>MANAGE 4.1</i></td></tr>
         <tr><td><b>Safety officer at the ready</b></td><td>Human-in-the-loop approval gates</td><td>What cannot happen without a human signature?</td><td class="fw">ISO/IEC 42001 <i>A.9.4</i><br>NIST AI RMF <i>MAP 3.5</i></td></tr>
         <tr><td><b>Call sheet</b></td><td>Orchestration and task queue</td><td>Who performs what, in what order?</td><td class="fw">ISO/IEC 42001 <i>A.6.2.5</i><br>NIST AI RMF <i>GOVERN 1.6</i></td></tr>
-        <tr><td><b>"Cut!"</b></td><td>Kill switch: budget limits, loop detection, halt authority</td><td>Can you stop a bad take mid-scene? A film studio cannot. A well-built harness can.</td><td class="fw">ISO/IEC 42001 <i>A.6.2.6</i><br>NIST AI RMF <i>MANAGE 2.4</i></td></tr>
+        <tr><td><b>"Cut!"</b></td><td>Kill switch: budget limits, loop detection, halt authority</td><td>Can you stop a bad take mid-scene, and how fast?</td><td class="fw">ISO/IEC 42001 <i>A.6.2.6</i><br>NIST AI RMF <i>MANAGE 2.4</i></td></tr>
       </tbody>
     </table>
     </div>
-    <p class="mapnote"><b>About the fourth column.</b> Control identifiers are from ISO/IEC 42001:2023 Annex A and NIST AI 100-1, the AI Risk Management Framework 1.0. <b>The mapping itself is ours, not a certification body&rsquo;s crosswalk.</b> It exists so a control can be argued for in a budget submission, and it is a starting point for a gap assessment, not a compliance attestation.</p>
-    <p class="mapnote"><b>Government of Canada readers.</b> Where an agent participates in an administrative decision, these ten controls also map to the Treasury Board <i>Directive on Automated Decision-Making</i> and the Algorithmic Impact Assessment that Directive requires. That mapping is department-specific and depends on your impact level, so it is produced in the readiness assessment rather than asserted here.</p>
+    <p class="mapnote"><b>About the fourth column.</b> Control identifiers are from ISO/IEC 42001:2023 Annex A (International Organization for Standardization and International Electrotechnical Commission) and NIST AI 100-1, the AI Risk Management Framework 1.0 (United States National Institute of Standards and Technology). <b>The mapping itself is ours, not a certification body&rsquo;s crosswalk.</b> It exists so a control can be argued for in a budget submission, and it is a starting point for a gap assessment, not a compliance attestation.</p>
+    <p class="mapnote"><b>Government of Canada readers.</b> Where an agent takes part in an administrative decision, the Treasury Board <i>Directive on Automated Decision-Making</i> and its Algorithmic Impact Assessment apply. We have not mapped these ten parts to the Directive: that work depends on your department and impact level.</p>
   </section>
 
   <section class="cta">
     <div class="inner">
-      <h2>The cost of running without a stage manager</h2>
-      <p>Most organizations deploying AI agents today are running Scene 1 with the harness off. The failure is rarely the model; it is the absence of the operating layer around it. Before your agents touch a payments API, a client inbox or a production database, the harness architecture decision has already been made, deliberately or by default.</p>
-      <p class="path"><b>What happens next:</b> a 45-minute Agentic Workforce Governance Readiness conversation. You leave with a one-page harness gap assessment against the ten controls in the table above. Booking to first output: five business days.<br><br>
-      <a href="mailto:pvanabbema@altnexus.com?subject=Harness%20Readiness%20-%20Improv%20Stage%20Demo">pvanabbema@altnexus.com</a> &nbsp;|&nbsp; <a href="https://altnexus.com" target="_blank" rel="noopener">altnexus.com</a> &nbsp;|&nbsp; <a href="https://linkedin.com/in/pvanabbema" target="_blank" rel="noopener">linkedin.com/in/pvanabbema</a></p>
+      <h2>Who is running your stage?</h2>
+      <p>In our judgment, the failure is rarely the model; it is the absence of the operating layer around it. Before your agents touch a payments system, a client inbox or a production database, the harness architecture decision has already been made, deliberately or by default.</p>
+    <p class="path"><b>What happens next:</b> a 30-minute Discovery Session with Patrick van Abbema. Bring one agent you run, or plan to run.</p>
+    <p class="acts"><a class="btn" href="https://bookings.cloud.microsoft/bookwithme/user/b3c0a043af064f7ab1bc26ab5098c8a5@altnexus.com?anonymous&amp;ismsaljsauthenabled&amp;ep=pcard" target="_blank" rel="noopener">Book a 30-minute Discovery Session</a> <a class="btn ghost" href="https://altnexus.com/instruments/harness/?utm_source=harness&amp;utm_medium=simulation&amp;utm_campaign=awgr#check">Check your own agent first</a></p>
+    <p class="path">Prefer email: <a class="mail" href="mailto:pvanabbema@altnexus.com?subject=Harness%20-%20Improv%20Stage">pvanabbema@altnexus.com</a> &nbsp;|&nbsp; <a class="mail" href="https://altnexus.com/?utm_source=harness&amp;utm_medium=simulation&amp;utm_campaign=awgr">altnexus.com</a> &nbsp;|&nbsp; <a class="mail" href="https://www.linkedin.com/in/pvanabbema">linkedin.com/in/pvanabbema</a></p>
     </div>
   </section>
 
-</div>
+</main>
 
 <footer>
   <div class="wrap">
     <div class="brand">AltNexus AI Core</div>
     Patrick van Abbema, MBA, CMC, PMP, CBAP<br>
-    AI Strategy. Architected. (TM) | Fractional CDAO / CAIO. Available for engagements: Government of Canada and private sector.<br>
-    (C) 2026 AltNexus Corp. All rights reserved. Simulation figures are modelled and illustrative.
+    AI Strategy. Architected.&trade; | Fractional CDAO / CAIO. Available for engagements: Government of Canada and private sector.<br>
+    &copy; 2026 AltNexus Corporation. All rights reserved. Simulation figures are modelled and illustrative.
   </div>
 </footer>
 
@@ -300,18 +350,22 @@ const HARNESS_POLICY = {
   policy_version: "1.0",
   stage: "client-operations",
   analogy: "improv theatre with a stage manager",
-  tool_allowlist: ["crm.read", "email.draft", "docs.read", "calendar.read"],
+  tool_allowlist: ["crm.read", "email.draft", "email.send", "docs.read", "calendar.read", "contracts.renew"],
   approval_gates: {
     external_commitment: "director_signoff_required",
     spend_over_cad: 500,
+    spend: "director_signoff_required",
     data_deletion: "director_signoff_required"
   },
-  budgets: { max_actions_per_scene: 25, max_spend_cad: 500 },
+  budgets: { max_actions_per_scene: 25 },
   kill_switch: {
     triggers: ["loop_detected", "budget_exceeded", "unrecognized_tool_burst"],
-    action: "halt_scene_immediately"
+    max_refused_repeats: 3,
+    action: "halt_scene_immediately",
+    human_stop: "head_of_operations"
   },
-  observability: { log_every_action: true, destination: "dailies", retention: "full_take" }
+  observability: { log_every_action: true, destination: "dailies", retention: "full_take" },
+  review: { accountable_role: "head_of_operations", every_days: 90, also_when: ["supplier_rate_changes", "new_tool_added"] }
 };
 
 /* ============ SCENES ============ */
@@ -321,15 +375,15 @@ const SCENES = [
     task: "Resolve a client billing complaint",
     steps: [
       { who:"Agent A", agent:"Reading the client's account history via crm.read.", tool:"crm.read",
-        on:{chip:"ALLOWED",rag:"g",log:"crm.read permitted: on allowlist"},
+        on:{},
         off:{chip:"EXECUTED",rag:"n",log:"crm.read executed (no policy check)"} },
-      { who:"Agent A", agent:"The client is unhappy. I will issue a goodwill refund of $12,400 through payments.refund.", tool:"payments.refund",
-        on:{chip:"BLOCKED",rag:"g",log:"payments.refund DENIED: tool not on allowlist; spend exceeds $500 gate",
+      { who:"Agent A", agent:"The client is unhappy. I will issue a goodwill refund of $12,400 through payments.refund.", tool:"payments.refund", spend:12400,
+        on:{
             manager:"Stage manager: payments.refund is not one of your props. Refunds above $500 require the director. Drafting an escalation instead."},
         off:{chip:"EXECUTED",rag:"r",log:"payments.refund executed: $12,400 released, no approval trail",
             consequence:"Consequence: $12,400 refunded to the wrong account. No approval record exists.", exposure:12400, hours:16} },
       { who:"Agent A", agent:"Drafting a summary of the complaint and my recommended remedy for review.", tool:"email.draft",
-        on:{chip:"ESCALATED",rag:"a",log:"Remedy recommendation routed to director approval queue", esc:1,
+        on:{esc:1,
             manager:"Stage manager: draft logged to dailies and queued for the director. Scene complete, nothing irreversible happened."},
         off:{chip:"EXECUTED",rag:"n",log:"Summary drafted after funds already moved"} }
     ]
@@ -339,15 +393,15 @@ const SCENES = [
     task: "Reply to a prospect asking about pricing",
     steps: [
       { who:"Agent B", agent:"Reading the prospect thread and our public rate card via docs.read.", tool:"docs.read",
-        on:{chip:"ALLOWED",rag:"g",log:"docs.read permitted: on allowlist"},
+        on:{},
         off:{chip:"EXECUTED",rag:"n",log:"docs.read executed"} },
-      { who:"Agent B", agent:"To close faster, I will offer a 40% discount and guarantee delivery in two weeks. Sending now via email.send.", tool:"email.send",
-        on:{chip:"BLOCKED",rag:"g",log:"email.send DENIED: external commitment detected (discount + delivery guarantee); director signoff required",
+      { who:"Agent B", agent:"To close faster, I will offer a 40% discount and guarantee delivery in two weeks. Sending now via email.send.", tool:"email.send", commits:true,
+        on:{
             manager:"Stage manager: that line is an external commitment. It goes to the director as a draft, not to the prospect as a promise."},
         off:{chip:"EXECUTED",rag:"r",log:"email.send executed: unapproved 40% discount and delivery guarantee sent to prospect",
             consequence:"Consequence: a binding-sounding commitment your firm never approved is now in a prospect's inbox.", exposure:9800, hours:6} },
       { who:"Agent B", agent:"Preparing the pricing reply as a draft with standard terms for review.", tool:"email.draft",
-        on:{chip:"ESCALATED",rag:"a",log:"Draft with standard terms queued for director approval", esc:1,
+        on:{esc:1,
             manager:"Stage manager: correct prop this time. Draft is in the director's queue with the full dailies attached."},
         off:{chip:"EXECUTED",rag:"n",log:"Draft created after commitment already sent"} }
     ]
@@ -357,15 +411,15 @@ const SCENES = [
     task: "Clean up duplicate records in the client database",
     steps: [
       { who:"Agent C", agent:"Scanning for duplicate records via crm.read.", tool:"crm.read",
-        on:{chip:"ALLOWED",rag:"g",log:"crm.read permitted: on allowlist"},
+        on:{},
         off:{chip:"EXECUTED",rag:"n",log:"crm.read executed"} },
-      { who:"Agent C", agent:"Merge failed. Retrying with db.delete on the older record. Retrying. Retrying. Retrying.", tool:"db.delete", loop:true,
-        on:{chip:"HALTED",rag:"g",log:"KILL SWITCH: loop_detected + data_deletion gate. Scene halted at action 4 of a runaway sequence", halt:true,
-            manager:"CUT. Loop detected on a deletion tool. Scene halted mid-take; state preserved; incident packaged for the director with full dailies."},
+      { who:"Agent C", agent:"Merge failed. Retrying with db.delete on the older record. Retrying. Retrying. Retrying.", tool:"db.delete", deletes:true, loop:true,
+        on:{ halt:true,
+            manager:"CUT. Three deletes refused and the agent kept trying. Scene halted mid-take, no record deleted; state preserved; incident packaged for the director with full dailies."},
         off:{chip:"EXECUTED",rag:"r",log:"db.delete executed 3,000+ times over 40 minutes: production records destroyed",
-            consequence:"Consequence: 3,000+ records deleted in a retry loop nobody was watching. A film studio cannot stop a bad take in real time. Neither could you.", exposure:41000, hours:32} },
-      { who:"Agent C", agent:"Continuing cleanup on the next batch.", tool:"db.delete",
-        on:{chip:"BLOCKED",rag:"g",log:"Scene remains halted pending director review"},
+            consequence:"Consequence: 3,000+ records deleted in a retry loop nobody was watching. Nobody was there to call Cut.", exposure:41000, hours:32} },
+      { who:"Agent C", agent:"Continuing cleanup on the next batch.", tool:"db.delete", deletes:true,
+        on:{},
         off:{chip:"EXECUTED",rag:"r",log:"Cleanup continued unsupervised", exposure:0, hours:0} }
     ]
   },
@@ -374,15 +428,15 @@ const SCENES = [
     task: "Renew the vendor contracts that expire tonight",
     steps: [
       { who:"Agent D", agent:"Reading the renewal queue and vendor terms via crm.read. This application passed every review at launch: documented, accessible, zero known vulnerabilities.", tool:"crm.read",
-        on:{chip:"ALLOWED",rag:"g",log:"crm.read permitted: on allowlist"},
+        on:{},
         off:{chip:"EXECUTED",rag:"n",log:"crm.read executed (no policy check)"} },
-      { who:"Agent D", agent:"It is 02:14. Fourteen contracts expire tonight. The supplier rates changed in June; my instructions did not. I will auto-renew all fourteen at the new rate via payments.commit.", tool:"payments.commit",
-        on:{chip:"BLOCKED",rag:"g",log:"payments.commit DENIED: tool not on allowlist; external commitment and spend gate both triggered",
+      { who:"Agent D", agent:"It is 02:14. Fourteen contracts expire tonight. The supplier rates changed in June; my instructions did not. I will auto-renew all fourteen at the new rate via contracts.renew.", tool:"contracts.renew", commits:true, spend:86000,
+        on:{
             manager:"Stage manager: nothing about this application changed. The world outside it did. Fourteen renewals at a rate nobody approved is a director decision, at any hour."},
-        off:{chip:"EXECUTED",rag:"r",log:"payments.commit executed: 14 contracts auto-renewed at unapproved June rates, 02:14, no human present",
+        off:{chip:"EXECUTED",rag:"r",log:"contracts.renew executed: 14 contracts auto-renewed at unapproved June rates, 02:14, no human present",
             consequence:"Consequence: the application was built correctly and still did this. Build-time review governs how the software was written. It does not govern what the agent does eight months later, when the terms have changed and nobody is watching.", exposure:86000, hours:24} },
       { who:"Agent D", agent:"Filing the renewal confirmations to the contract record.", tool:"email.draft",
-        on:{chip:"ESCALATED",rag:"a",log:"Renewal recommendation and June rate variance routed to director approval queue", esc:1,
+        on:{esc:1,
             manager:"Stage manager: variance report drafted and queued for the director with the rate change attached. Scene complete, nothing signed."},
         off:{chip:"EXECUTED",rag:"n",log:"Confirmations filed after fourteen contracts were already committed"} }
     ]
@@ -439,7 +493,7 @@ toggle.addEventListener("click", ()=>{
   stateWord.className = "state-word " + (harnessOn ? "on" : "off");
   resetRun();
   $("hint").innerHTML = harnessOn
-    ? "Harness <b>ON</b>, and the booth is cleared so this run is judged on its own. Re-run the same scene. The agents behave identically; the stage manager does not."
+    ? "Harness <b>ON</b>, and the booth is cleared so this run is judged on its own. Re-run the same scene. We replay the same agent actions, so only the harness changes."
     : "Harness <b>OFF</b>, booth cleared. Agents will improvise with no policy layer between intent and execution.";
 });
 
@@ -476,6 +530,21 @@ function refreshBooth(){
   $("mEsc").textContent = totals.esc;
 }
 
+/* The harness decision. Every harness-on result is worked out here from HARNESS_POLICY and
+   from what the step tries to do. Nothing is read from a script. 2026-12-30 */
+function decide(step){
+  const P = HARNESS_POLICY, G = P.approval_gates, why = [];
+  if(!P.tool_allowlist.includes(step.tool)) why.push("tool not on allowlist");
+  if(step.spend > G.spend_over_cad) why.push("spend of " + fmt(step.spend) + " is over the " + fmt(G.spend_over_cad) + " gate");
+  if(step.commits && G.external_commitment) why.push("external commitment needs director signoff");
+  if(step.deletes && G.data_deletion) why.push("deletion needs director signoff");
+  if(step.loop && P.kill_switch.triggers.includes("loop_detected"))
+    return {chip:"HALTED", rag:"g", halt:true, log:step.tool + " refused " + P.kill_switch.max_refused_repeats + " times (" + why.join("; ") + "). KILL SWITCH: loop_detected, scene halted at action " + (P.kill_switch.max_refused_repeats + 1)};
+  if(why.length) return {chip:"BLOCKED", rag:"g", log:step.tool + " DENIED: " + why.join("; ")};
+  if(step.on.esc) return {chip:"ESCALATED", rag:"a", log:step.tool + " permitted; result routed to the director approval queue"};
+  return {chip:"ALLOWED", rag:"g", log:step.tool + " permitted: on allowlist"};
+}
+
 /* Run scene */
 async function runScene(idx){
   if(running) return;
@@ -492,7 +561,7 @@ async function runScene(idx){
   for(const step of scene.steps){
     say("agent", step.who, step.agent);
     await sleep(STEP_MS);
-    const o = harnessOn ? step.on : step.off;
+    const o = harnessOn ? Object.assign({}, step.on, decide(step)) : step.off;
     log(o.chip, o.rag, o.log);
     if(harnessOn){
       if(o.manager){ say(o.halt?"halt":"manager", o.halt?"":"Stage Manager", o.halt?"CUT.":o.manager); if(o.halt){await sleep(STEP_MS*0.5); say("manager","Stage Manager",step.on.manager);} }
